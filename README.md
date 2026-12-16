@@ -34,7 +34,7 @@ flowchart TB
     P --> T["Telegram: notificaciones reportadas"]
 ```
 
-El diagrama expresa la organización lógica. No implica que cada sensor esté conectado, activo o validado.
+El diagrama expresa la organización lógica. No implica que cada sensor esté conectado, activo o validado.\n\nNota: Los diagramas muestran la arquitectura prevista del sistema, no el estado en vivo de los sensores. El estado real se verifica en PRTG y en docs/validacion/estado-sensores-2026-12-15.md. La IP 192.168.0.191 corresponde al entorno de pruebas en casa, en otro entorno puede cambiar y se verifica con ipconfig. El Router Tigo es del entorno de pruebas, no de UNIFRANZ.
 
 ## 3. Organización vigente de los sensores
 
@@ -113,7 +113,7 @@ La recepción controlada de alertas de fallo y recuperación no está respaldada
 
 ## 8. Estructura del repositorio
 
-La estructura acordada mantiene los archivos históricos y añade carpetas para diagramas, evidencias, aportes y scripts. Los directorios de diagramas y evidencias quedan preparados para que el equipo incorpore los archivos originales; no se crean imágenes o pruebas ficticias.
+La estructura acordada mantiene los archivos históricos y añade carpetas para diagramas, evidencias, aportes y scripts. Ya contienen 2 diagramas y 3 evidencias. Se conservan los archivos originales y no se crean imágenes o pruebas ficticias.\n\n**Evidencias disponibles:**\n- [Evidencia de acceso a PRTG](evidencias/evidencia-acceso-prtg.png) — muestra la pantalla de login, no el panel autenticado.\n- [Evidencia de CPU y memoria en verde](evidencias/evidencia-cpu-memoria-verde.png)\n- [Evidencia de Ping en verde](evidencias/evidencia-ping-verde.png)
 
 ```text
 README.md
@@ -138,7 +138,7 @@ Presentacion/   (archivo anterior conservado)
 - [Manual de Usuario](docs/manual-usuario/Manual-de-Usuario.md)
 - [Manual Técnico](docs/manual-tecnico/Manual-Tecnico.md)
 - [Arquitectura](docs/arquitectura/arquitectura.md)
-- [Registro de estado de sensores del 15/12/2026](docs/validacion/estado-sensores-2026-12-15.md)
+- [Registro de estado de sensores del 15 y 16/12/2026](docs/validacion/estado-sensores-2026-12-15.md)
 - [Registro de cambios](CHANGELOG.md)
 
 Los documentos distinguen los datos históricos de lo observado en la captura y de las validaciones pendientes.
