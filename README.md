@@ -72,7 +72,7 @@ Registro transcrito de la captura compartida por el equipo:
 | RECURSOS Y RENDIMIENTO DE WINDOWS | WMI CPU Load | Verde | 9 % |
 | RECURSOS Y RENDIMIENTO DE WINDOWS | WMI Memory v2 | Verde | 61 % |
 
-Los valores son lecturas puntuales de la captura, no promedios. Verde indica que el sensor aparecía correcto en ese instante; rojo requiere diagnóstico; azul con símbolo de pausa indica que el sensor estaba pausado. La causa exacta de los sensores rojos debe consultarse dentro de PRTG.
+Los valores son lecturas puntuales, no promedios. El equipo aclaró que HTTP v2 y Certificado SSL se mantienen rojos por desactivación intencional para activarlos durante la demostración en clase. En BASE DE DATOS, Microsoft SQL, PostgreSQL y Oracle SQL están pausados a la espera de confirmar el motor y recibir credenciales autorizadas; MySQL aparece rojo en la captura, por lo que no debe describirse como pausado sin verificarlo. Ida y vuelta IMAP se mantiene pausado mientras el equipo decide si lo conservará. Verde indica estado correcto en ese instante; azul con pausa indica sensor pausado. La explicación intencional no sustituye la demostración: la activación y los resultados deben evidenciarse en clase.
 
 ## 5. Resumen del estado por apartado
 
@@ -104,7 +104,29 @@ La integración mediante **Execute HTTP Action** y un bot agregado a un grupo de
 
 La recepción controlada de alertas de fallo y recuperación no está respaldada aquí por evidencias completas. Debe verificarse la acción, plantilla, destinatario y desencadenadores, y probar por separado fallo y recuperación. **No publicar tokens ni credenciales.**
 
-## 8. Documentación del repositorio
+## 8. Estructura del repositorio
+
+La estructura acordada mantiene los archivos históricos y añade carpetas para diagramas, evidencias, aportes y scripts. Los directorios de diagramas y evidencias quedan preparados para que el equipo incorpore los archivos originales; no se crean imágenes o pruebas ficticias.
+
+```text
+README.md
+LICENSE
+CHANGELOG.md
+docs/
+  manual-usuario/
+  manual-tecnico/
+  arquitectura/
+  validacion/
+  aportes-individuales/
+diagramas/
+scripts/
+evidencias/
+Documentacion/  (archivos anteriores conservados)
+Grupo/          (archivos anteriores conservados)
+Presentacion/   (archivo anterior conservado)
+```
+
+## 9. Documentación del repositorio
 
 - [Manual de Usuario](docs/manual-usuario/Manual-de-Usuario.md)
 - [Manual Técnico](docs/manual-tecnico/Manual-Tecnico.md)
@@ -114,7 +136,7 @@ La recepción controlada de alertas de fallo y recuperación no está respaldada
 
 Los documentos distinguen los datos históricos de lo observado en la captura y de las validaciones pendientes.
 
-## 9. Equipo
+## 10. Equipo
 
 - Leandro Sebastián Gonzales Mur
 - Evelyn Torrico Guevara
@@ -122,7 +144,7 @@ Los documentos distinguen los datos históricos de lo observado en la captura y 
 
 Los aportes individuales deben documentarse con enlaces directos a commits, archivos o pull requests que correspondan a trabajo real de cada integrante.
 
-## 10. Entregables de cierre solicitados por el ingeniero
+## 11. Entregables de cierre solicitados por el ingeniero
 
 1. Solución tecnológica final estable, funcional y segura.
 2. Repositorio GitHub profesional con README, diagramas, documentación, scripts, configuraciones y evidencias; publicación de versión final `v1.0.0` sin credenciales privadas.
@@ -135,21 +157,21 @@ Los aportes individuales deben documentarse con enlaces directos a commits, arch
 
 El DEMO DAY requiere presentación profesional, demostración en vivo, defensa técnica y participación de todos los integrantes. La entrega se realiza individualmente en Moodle y todos los entregables deben estar disponibles en GitHub.
 
-## 11. Pendientes de validación
+## 12. Pendientes de validación
 
-- Diagnosticar los mensajes exactos de HTTP v2, Certificado SSL y MySQL.
+- Activar HTTP v2 y Certificado SSL durante la demostración y guardar evidencia del resultado.
 - Revisar Datos HTTP y el mensaje «No hay canal».
-- Confirmar el motor y la conexión real de base de datos.
+- Confirmar el motor real de base de datos; mantener solo el sensor correspondiente y aclarar el estado rojo de MySQL.
 - Validar Salud del clúster de Proxmox.
-- Probar Ida y vuelta IMAP y documentar el recorrido.
-- Confirmar destino y comportamiento de Ping v2.
-- Revisar canales, historial y configuración WMI.
+- Decidir si se conserva Ida y vuelta IMAP y probarlo si corresponde.
+- Confirmar destino y comportamiento de Ping v2; demostrar también fallo y recuperación autorizados para validar alertas.
+- Revisar canales, historial y configuración WMI; CPU y memoria son métricas de rendimiento, no sensores de temperatura.
 - Probar notificaciones Telegram de fallo y recuperación.
 - Comprobar dashboards, mapa e informes antes de declararlos disponibles.
 - Recopilar evidencias de instalación, configuración y pruebas.
 - Completar los aportes individuales y demás entregables oficiales.
 
-## 12. Seguridad y alcance
+## 13. Seguridad y alcance
 
 No almacenar contraseñas, tokens de Telegram, credenciales SQL/SNMP/API ni datos privados en el repositorio. Usar credenciales autorizadas y permisos mínimos. No realizar pruebas de caída contra servicios institucionales sin autorización.
 
