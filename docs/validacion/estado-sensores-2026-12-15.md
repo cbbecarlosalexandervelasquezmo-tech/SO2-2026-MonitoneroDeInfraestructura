@@ -1,7 +1,7 @@
-# Registro de estado de sensores — 15/12/2026
+# Registro de estado de sensores — 15 y 16/12/2026
 
 ## Fuente y alcance
-Captura de PRTG compartida por el equipo el 15 de diciembre de 2026. Este registro transcribe lo visible y añade la explicación operativa comunicada por el equipo. No sustituye una exportación ni una prueba controlada.
+Captura de PRTG compartida por el equipo el 15 de diciembre de 2026 y tres evidencias adicionales incorporadas el 16 de diciembre de 2026. Este registro transcribe lo visible y añade la explicación operativa comunicada por el equipo. No sustituye una exportación ni una prueba controlada.\n\nLas evidencias del 16/12/2026 se describen por separado de la captura del 15/12/2026 para no mezclar lecturas de momentos distintos.
 
 
 > Nota sobre la IP:
