@@ -41,6 +41,13 @@ CPU, RAM, versión e IP deben confirmarse en la VM vigente.
 ## 4. Direccionamiento histórico
 Se mencionaron las IP 192.168.0.191, 192.168.40.6 y 192.168.88.162 para la VM PRTG en distintas etapas; 192.168.0.1 como gateway anterior; 8.8.8.8 como destino histórico de Ping v2; y 186.121.246.156 como dirección probada con error. Ninguna IP debe considerarse actual sin comprobarla. No se confirmó que 186.121.246.156 fuera el firewall institucional.
 
+
+> Nota sobre la IP:
+> La IP 192.168.0.191 corresponde al entorno de pruebas en casa (red Tigo).
+> En otro entorno, como la universidad, la IP va a cambiar porque es una IP privada asignada por DHCP.
+> Para verificar la IP actual en otro entorno, en la máquina virtual abrir CMD y ejecutar: ipconfig
+> Y usar la Dirección IPv4 que aparezca ahí para acceder a PRTG.
+
 ## 5. Organización vigente de sensores
 1. **SERVIDOR-WEB:** HTTP v2, Datos HTTP, Certificado SSL.
 2. **BASE DE DATOS:** Microsoft SQL, MySQL, PostgreSQL, Oracle SQL.
