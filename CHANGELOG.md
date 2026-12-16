@@ -4,6 +4,7 @@
 - Se incorpora el Manual de Usuario.
 - Se incorpora el Manual Técnico.
 - Se documenta la arquitectura lógica.
-- Se registra el estado de sensores observado el 15/12/2026.
-- Se actualiza el README para reflejar los seis apartados vigentes y separar estados observados de pendientes.
-- No se publica v1.0.0: la validación final y otros entregables continúan pendientes.
+- Se registra el estado de sensores observado en la captura compartida el 15/12/2026.
+- Se actualiza el README con los seis apartados vigentes, los estados observados y los entregables oficiales.
+- Se conservan los documentos históricos existentes; no se eliminan archivos anteriores.
+- No se publica `v1.0.0`: faltan validaciones técnicas, evidencias y otros entregables de cierre.
