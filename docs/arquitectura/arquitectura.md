@@ -18,6 +18,8 @@ flowchart TB
     PRTG --> TG["Notificaciones Telegram"]
 ```
 
+> Los diagramas muestran la arquitectura prevista, no el estado en vivo de los sensores. El estado real se verifica en PRTG. La IP 192.168.0.191 es del entorno de pruebas en casa, en otro entorno puede cambiar y se verifica con ipconfig.
+
 ## Apartados
 - **SERVIDOR-WEB:** HTTP v2, Datos HTTP y Certificado SSL.
 - **BASE DE DATOS:** Microsoft SQL, MySQL, PostgreSQL y Oracle SQL.
