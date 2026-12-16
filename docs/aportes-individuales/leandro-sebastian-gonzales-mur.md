@@ -42,6 +42,9 @@ Las siguientes evidencias están almacenadas en el repositorio:
 - [Evidencia de acceso a PRTG](../../evidencias/evidencia-acceso-prtg.png)
 - [Evidencia de CPU y memoria en estado verde](../../evidencias/evidencia-cpu-memoria-verde.png)
 - [Evidencia de Ping en estado verde](../../evidencias/evidencia-ping-verde.png)
+- [Captura general de los seis apartados con sus sensores](../../evidencias/evidencia-seis-apartados.png).
+- [Captura del login con contraseña tapada por seguridad](../../evidencias/evidencia-panel-principal.png): no se publican credenciales.
+- [Captura de la pantalla principal después de iniciar sesión](../../evidencias/evidencia-panel-principal2.png): demuestra el acceso autenticado.
 
 ## 5. Diagramas del proyecto
 
