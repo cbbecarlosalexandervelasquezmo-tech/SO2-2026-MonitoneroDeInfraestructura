@@ -1,4 +1,5 @@
 Nombre: Evelyn
 Apellido: Torrico Guevara
 Grupo: Grupo de Monitoreo TI
-Rol o responsabilidad principal: Administración de PRTG y documentación técnica
+Rol o responsabilidad principal: Responsable del servidor web
+Registro individual y evidencias: https://github.com/cbbecarlosalexandervelasquezmo-tech/SO2-2026-MonitoneroDeInfraestructura/blob/main/docs/aportes-individuales/evelyn-torrico-guevara.md
