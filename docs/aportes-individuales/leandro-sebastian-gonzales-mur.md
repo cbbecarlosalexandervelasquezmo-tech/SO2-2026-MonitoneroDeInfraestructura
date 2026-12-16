@@ -29,9 +29,9 @@ Como responsable de PRTG, mis aportes al proyecto comprenden:
 
 De acuerdo con la aclaración del responsable de PRTG:
 
-- Los sensores que aparecen **en rojo** en los apartados **SERVIDOR-WEB** y **BASE DE DATOS** se mantienen desactivados intencionalmente para utilizarlos durante la demostración de la plataforma.
-- Los sensores de **BASE DE DATOS** que aparecen **pausados** se mantienen así por falta de credenciales necesarias para realizar las comprobaciones.
-- Estos estados corresponden a la preparación y a las dependencias de la demostración; no deben interpretarse automáticamente como fallos de la plataforma.
+- En **BASE DE DATOS**, el sensor **MySQL aparece en rojo**, mientras que **Microsoft SQL, PostgreSQL y Oracle SQL aparecen pausados**, tal como consta en el registro de validación.
+- Los estados de los sensores de base de datos se mantienen intencionalmente para la demostración: todavía falta confirmar qué motor corresponde utilizar y disponer de las credenciales necesarias para realizar una conexión autorizada. Por ello, MySQL permanece en rojo y las otras alternativas pausadas; no se debe cambiar ni ocultar la diferencia de estado que muestra PRTG.
+- Estos estados reflejan la preparación de la demostración y la falta de selección del motor/credenciales; no deben interpretarse como evidencia de una conexión exitosa ni describirse como un fallo general de la plataforma.
 
 Los estados deben presentarse tal como aparecen en PRTG y su explicación debe acompañarse de esta aclaración. Cuando se realicen las activaciones y pruebas, se deberán registrar sus resultados y evidencias.
 
@@ -54,7 +54,7 @@ Diagramas ya incorporados al repositorio:
 
 - [Manual Técnico](../manual-tecnico/Manual-Tecnico.md)
 - [Manual de Usuario](../manual-usuario/Manual-de-Usuario.md)
-- [Registro de estado de sensores del 15/12/2026](../validacion/estado-sensores-2026-12-15.md)
+- [Registro de estado de sensores del 15 y 16/12/2026](../validacion/estado-sensores-2026-12-15.md)
 
 ---
 
