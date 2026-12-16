@@ -2,10 +2,10 @@
 ## Plataforma de Monitoreo y Observabilidad de Infraestructura TI
 
 **Herramienta principal:** PRTG Network Monitor  
-**Referencia del estado de sensores:** captura compartida el 15/12/2026.
+**Referencia de estado:** captura compartida el 15/12/2026.
 
 ## 1. Objetivo y alcance
-Este documento describe la arquitectura conocida, el entorno de virtualización, los seis apartados y los criterios de administración. La documentación refleja datos históricos y una captura puntual; los sensores pausados o con error no se consideran validados satisfactoriamente.
+Este documento describe la arquitectura conocida, el entorno de virtualización, los seis apartados, dependencias técnicas y criterios de validación. Se distingue el estado que aparece en PRTG de la intención operativa comunicada por el equipo. Un sensor desactivado o pausado no se considera una comprobación activa.
 
 ## 2. Arquitectura lógica
 ```mermaid
@@ -36,54 +36,56 @@ El diagrama representa la organización lógica, no confirma que todos los objet
 | VMware Tools | Instalado | Reportado |
 | PRTG | 26.3.124.1727 | Versión histórica, verificar |
 
-CPU y RAM deben confirmarse en la VM vigente.
+CPU, RAM, versión e IP deben confirmarse en la VM vigente.
 
 ## 4. Direccionamiento histórico
-Se mencionaron las IP 192.168.0.191, 192.168.40.6 y 192.168.88.162 para la VM PRTG en distintas etapas; 192.168.0.1 como gateway anterior; 8.8.8.8 como destino de Ping v2; y 186.121.246.156 como dirección probada con error. Ninguna IP debe considerarse actual sin comprobarla. No se confirmó que 186.121.246.156 fuera el firewall institucional.
+Se mencionaron las IP 192.168.0.191, 192.168.40.6 y 192.168.88.162 para la VM PRTG en distintas etapas; 192.168.0.1 como gateway anterior; 8.8.8.8 como destino histórico de Ping v2; y 186.121.246.156 como dirección probada con error. Ninguna IP debe considerarse actual sin comprobarla. No se confirmó que 186.121.246.156 fuera el firewall institucional.
 
-## 5. Estado observado en la captura
-| Apartado | Sensor | Estado visible | Valor o mensaje |
+## 5. Organización vigente de sensores
+1. **SERVIDOR-WEB:** HTTP v2, Datos HTTP, Certificado SSL.
+2. **BASE DE DATOS:** Microsoft SQL, MySQL, PostgreSQL, Oracle SQL.
+3. **PROXMOX:** Salud del clúster.
+4. **CORREO ELECTRÓNICO:** Ida y vuelta IMAP, SMTP, IMAP.
+5. **CONECTIVIDAD Y RED:** Ping v2.
+6. **RECURSOS Y RENDIMIENTO DE WINDOWS:** WMI CPU Load, WMI Memory v2.
+
+Los apartados 5 y 6 sustituyen los nombres históricos «Firewall» y «Temperatura Virtual».
+
+## 6. Estado e intención operativa
+| Apartado | Sensor | Estado visible en captura | Intención/observación |
 |---|---|---|---|
-| SERVIDOR-WEB | HTTP v2 | Rojo | Error, detalle no visible |
-| SERVIDOR-WEB | Datos HTTP | Pausado | «No hay canal» |
-| SERVIDOR-WEB | Certificado SSL | Rojo | Error, detalle no visible |
-| BASE DE DATOS | Microsoft SQL | Pausado | — |
-| BASE DE DATOS | MySQL | Rojo | Error, detalle no visible |
-| BASE DE DATOS | PostgreSQL | Pausado | — |
-| BASE DE DATOS | Oracle SQL | Pausado | — |
-| PROXMOX | Salud del clúster | Pausado | — |
-| CORREO ELECTRÓNICO | Ida y vuelta IMAP | Pausado | — |
-| CORREO ELECTRÓNICO | SMTP | Verde | 841 ms |
-| CORREO ELECTRÓNICO | IMAP | Verde | 208 ms |
-| CONECTIVIDAD Y RED | Ping v2 | Verde | 52 ms |
-| RECURSOS Y RENDIMIENTO DE WINDOWS | WMI CPU Load | Verde | 9 % |
-| RECURSOS Y RENDIMIENTO DE WINDOWS | WMI Memory v2 | Verde | 61 % |
-
-Verde indica estado correcto en el instante de la captura; rojo requiere diagnóstico; azul con pausa indica sensor pausado. Los valores son lecturas puntuales.
-
-## 6. Descripción técnica de los seis apartados
+| SERVIDOR-WEB | HTTP v2 | Rojo | Equipo indica desactivación intencional para activarlo en demo |
+| SERVIDOR-WEB | Datos HTTP | Pausado | «No hay canal»; revisar configuración y necesidad |
+| SERVIDOR-WEB | Certificado SSL | Rojo | Equipo indica desactivación intencional para activarlo en demo |
+| BASE DE DATOS | Microsoft SQL | Pausado | Alternativa pendiente de confirmar motor y credenciales |
+| BASE DE DATOS | MySQL | Rojo | Alternativa no seleccionada; estado real rojo en captura, confirmar pausa/desactivación |
+| BASE DE DATOS | PostgreSQL | Pausado | Alternativa pendiente de confirmar motor y credenciales |
+| BASE DE DATOS | Oracle SQL | Pausado | Alternativa pendiente de confirmar motor y credenciales |
+| PROXMOX | Salud del clúster | Pausado | Integración por validar |
+| CORREO ELECTRÓNICO | Ida y vuelta IMAP | Pausado | En evaluación por el equipo |
+| CORREO ELECTRÓNICO | SMTP | Verde | 841 ms, lectura puntual; equipo reporta funcionamiento |
+| CORREO ELECTRÓNICO | IMAP | Verde | 208 ms, lectura puntual; equipo reporta funcionamiento |
+| CONECTIVIDAD Y RED | Ping v2 | Verde | 52 ms, lectura puntual |
+| RECURSOS Y RENDIMIENTO DE WINDOWS | WMI CPU Load | Verde | 9 %, lectura puntual |
+| RECURSOS Y RENDIMIENTO DE WINDOWS | WMI Memory v2 | Verde | 61 %, lectura puntual |
 
 ### 6.1 SERVIDOR-WEB
-Sensores: HTTP v2, Datos HTTP y Certificado SSL.
-- HTTP v2 comprueba la respuesta HTTP del objetivo configurado.
-- Datos HTTP es un sensor HTTP adicional; aparece pausado y con «No hay canal».
-- Certificado SSL supervisa información del certificado del objetivo.
-El objetivo histórico fue aula-virtual.unifranz.edu.bo. La captura no muestra URL ni parámetros. HTTP v2 y Certificado SSL aparecen rojos; la causa exacta requiere abrir cada sensor y leer su mensaje.
+HTTP v2 comprueba la respuesta HTTP del objetivo configurado; Certificado SSL supervisa el certificado del host; Datos HTTP es un sensor HTTP adicional que aparece pausado con «No hay canal». El objetivo histórico fue aula-virtual.unifranz.edu.bo; confirmar la URL y los parámetros actuales. Según el equipo, HTTP v2 y Certificado SSL se desactivaron intencionalmente para activarlos durante la demo. La activación y resultado satisfactorio aún deben documentarse cuando se realicen.
 
 ### 6.2 BASE DE DATOS
-Sensores: Microsoft SQL, MySQL, PostgreSQL y Oracle SQL. Cada uno corresponde a un motor diferente. La conexión requiere identificar motor, dirección, puerto, instancia/base, usuario, contraseña y permisos. En la captura MySQL aparece rojo y los otros tres sensores pausados. No se confirmó el motor real ni una conexión exitosa. El equipo indicó que la información PostgreSQL del repositorio antiguo era incorrecta. No almacenar secretos en GitHub.
+Microsoft SQL, MySQL, PostgreSQL y Oracle SQL son alternativas para motores distintos. No se pretende activar las cuatro opciones simultáneamente. Primero se debe confirmar el motor utilizado por la organización; después configurar solo el sensor correspondiente con endpoint, puerto, instancia/base, usuario y credenciales autorizadas. La captura muestra tres sensores pausados y MySQL rojo. No afirmar que todos están pausados ni que alguno conecta satisfactoriamente. El equipo indicó que los datos PostgreSQL del repositorio anterior eran incorrectos.
 
 ### 6.3 PROXMOX
-Sensor visible: Salud del clúster, pausado. Históricamente se mencionó Proxmox VE 9.2.2 en HP Z820, Debian 13, IP 192.168.50.175 y puerto 8006; también Alpine 192.168.50.158. Esos datos describen un laboratorio anterior y no demuestran conexión vigente con PRTG. Validar dirección actual, conectividad, API y token/permisos.
+Salud del clúster aparece pausado. Históricamente se mencionó Proxmox VE 9.2.2 en HP Z820, Debian 13, IP 192.168.50.175 y puerto 8006; también Alpine 192.168.50.158. Esos datos describen un laboratorio anterior y no demuestran conexión vigente con PRTG. Validar endpoint, API, conectividad y permisos/token antes de activarlo.
 
 ### 6.4 CORREO ELECTRÓNICO
-Sensores: Ida y vuelta IMAP, SMTP e IMAP. SMTP e IMAP aparecen verdes con 841 ms y 208 ms; Ida y vuelta IMAP aparece pausado. Confirmar servidor, cuenta de prueba, puertos, cifrado y autenticación. Los sensores individuales no demuestran por sí solos una prueba completa de envío y recepción.
+Ida y vuelta IMAP aparece pausado; el equipo no ha decidido si lo conservará por su complejidad. SMTP e IMAP aparecen verdes con 841 ms y 208 ms; el equipo informa que están funcionando. Confirmar servidor, cuenta de prueba, puertos, cifrado y autenticación. Para validar ida y vuelta se debe realizar una transacción controlada y comprobar el recorrido completo.
 
 ### 6.5 CONECTIVIDAD Y RED
-Sensor visible: Ping v2, verde con 52 ms. Históricamente se utilizó 8.8.8.8 como destino. El resultado solo acredita respuesta de ese destino en el instante de la prueba. En una etapa anterior se agregaron sensores SNMP Traffic, System Uptime, CPU Load y Memory, pero quedaron pendientes o con error por falta de dispositivo y parámetros SNMP confirmados; no aparecen en la captura final.
+Ping v2 aparece verde con 52 ms. Históricamente se utilizó 8.8.8.8; confirmar destino actual. Ping demuestra respuesta ICMP del destino, no monitorización integral de firewall. Los sensores SNMP mencionados en etapas anteriores no forman parte de la captura vigente y no deben declararse activos sin comprobación.
 
 ### 6.6 RECURSOS Y RENDIMIENTO DE WINDOWS
-Sensores visibles: WMI CPU Load y WMI Memory v2, verdes con 9 % y 61 %. Históricamente también se mencionaron WMI Free Disk Space (Multi Disk), WMI Network Card v2 y Ping v2, pero no aparecen en la captura final y deben verificarse antes de declararlos vigentes. Se reportaron umbrales históricos CPU/RAM: advertencia 80 %, error 90 %; disco libre: advertencia menor a 20 %, error menor a 10 %. Confirmar en PRTG.
+WMI CPU Load y WMI Memory v2 aparecen verdes con 9 % y 61 %. Supervisan utilización de CPU y memoria; **no miden temperatura física**. Se mencionaron históricamente WMI Free Disk Space (Multi Disk) y WMI Network Card v2, pero no aparecen en la captura actual. Umbrales históricos reportados: CPU/RAM warning 80 %, error 90 %; disco libre warning menor a 20 %, error menor a 10 %. Verificar configuración vigente antes de usarlos en pruebas.
 
 ## 7. Protocolos y dependencias
 | Tecnología | Uso | Dependencia |
@@ -98,34 +100,33 @@ Sensores visibles: WMI CPU Load y WMI Memory v2, verdes con 9 % y 61 %. Históri
 | Sensores SQL | Supervisión de base de datos | Motor real, endpoint, puerto y credenciales |
 
 ## 8. Telegram
-Se reportó integración con un bot de Telegram mediante Execute HTTP Action de PRTG y un grupo destinatario. Se indicó una plantilla con el nombre de PRTG y el sensor/apartado afectado. No se dispone aquí del token, URL completa, plantilla íntegra ni evidencia adjunta de prueba controlada de fallo y recuperación.
+Se reportó integración con un bot de Telegram mediante Execute HTTP Action de PRTG y un grupo destinatario. Se indicó una plantilla con nombre de PRTG y sensor/apartado afectado. No incluir tokens ni URL privada en GitHub. La recepción real de fallo y recuperación debe probarse por separado y guardarse como evidencia.
 
-Validación pendiente: comprobar acción HTTP, grupo, plantilla y desencadenadores; provocar un fallo autorizado; confirmar recepción; restaurar; confirmar por separado recuperación. No publicar el token.
-
-## 9. Respaldo y recuperación
-Se mencionaron archivos PRTG Configuration.dat, archivos .old y respaldos ZIP, pero no consta restauración confirmada. Antes de reinstalar o restaurar, copiar los archivos, identificar fecha y origen, revisar integridad y evitar sobrescribir sin respaldo.
+## 9. Historial, informes y recuperación
+Consultar el historial desde cada sensor y seleccionar el periodo necesario. No consta evidencia de informes exportados y revisados. Se mencionaron PRTG Configuration.dat, archivos .old y ZIP, pero no consta restauración confirmada. Antes de reinstalar o restaurar, realizar copia, verificar origen e integridad y evitar sobrescrituras.
 
 ## 10. Seguridad
 Restringir acceso a PRTG; no publicar contraseñas, tokens, credenciales SQL o SNMP; usar permisos mínimos; conservar copias antes de cambios; no probar indisponibilidad institucional sin autorización. No consta auditoría formal de seguridad.
 
 ## 11. Procedimiento de validación
 1. Identificar objetivo y función del sensor.
-2. Confirmar que esté activo y no pausado.
-3. Registrar mensaje y canales.
-4. Comprobar lecturas e historial.
-5. Comparar con el resultado esperado.
-6. Ejecutar prueba controlada y autorizada cuando corresponda.
+2. Confirmar si está activo, pausado o desactivado intencionalmente.
+3. Registrar mensaje, canales y valores.
+4. Revisar historial.
+5. Ejecutar prueba controlada y autorizada cuando corresponda.
+6. Comprobar notificación de fallo y recuperación por separado.
 7. Guardar evidencia con fecha, procedimiento y resultado.
+8. No convertir una prueba planificada en resultado realizado.
 
 ## 12. Pendientes técnicos
-- Diagnosticar HTTP v2, Certificado SSL y MySQL.
-- Revisar Datos HTTP y el mensaje «No hay canal».
-- Confirmar motor y conexión real de base de datos.
-- Validar Salud del clúster.
-- Probar Ida y vuelta IMAP.
-- Confirmar destino de Ping v2.
-- Verificar WMI y umbrales actuales.
-- Validar fallo y recuperación de Telegram.
+- Activar HTTP v2 y Certificado SSL durante la demo y documentar resultado.
+- Revisar Datos HTTP y «No hay canal».
+- Confirmar motor de base de datos; aclarar estado de MySQL y activar solo el motor real.
+- Validar Salud del clúster de Proxmox.
+- Decidir si se conserva y probar Ida y vuelta IMAP.
+- Confirmar destino de Ping v2 y probar pérdida/restauración de conectividad de forma autorizada.
+- Verificar WMI, umbrales e historial; probar alertas de CPU/memoria.
+- Probar Telegram para fallo y recuperación.
 - Comprobar informes, dashboards y mapa.
 - Recopilar evidencias reproducibles.
 
@@ -134,13 +135,13 @@ Restringir acceso a PRTG; no publicar contraseñas, tokens, credenciales SQL o S
 |---|---|
 | IP actual y versión PRTG | Por verificar |
 | CPU/RAM actuales de VM | Por verificar |
-| Causas exactas de sensores rojos | Por verificar |
+| Mensajes completos de sensores rojos | Por verificar |
 | Motor y endpoint real de base de datos | Por verificar |
 | Endpoint/API de Proxmox | Por verificar |
 | Servidor y parámetros de correo | Por verificar |
 | Destino actual de Ping | Por verificar |
-| Estado actual de Telegram | Por verificar |
+| Estado actual y pruebas de Telegram | Por verificar |
 | Informes exportados y revisados | No consta evidencia |
 
 ---
-Fin del Manual Técnico. Actualizar cuando se inspeccione la instalación y existan evidencias nuevas.
+Fin del Manual Técnico. Actualizar con nuevas pruebas y evidencias.
