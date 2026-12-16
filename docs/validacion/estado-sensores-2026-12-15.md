@@ -3,6 +3,13 @@
 ## Fuente y alcance
 Captura de PRTG compartida por el equipo el 15 de diciembre de 2026. Este registro transcribe lo visible y añade la explicación operativa comunicada por el equipo. No sustituye una exportación ni una prueba controlada.
 
+
+> Nota sobre la IP:
+> La IP 192.168.0.191 corresponde al entorno de pruebas en casa (red Tigo).
+> En otro entorno, como la universidad, la IP va a cambiar porque es una IP privada asignada por DHCP.
+> Para verificar la IP actual en otro entorno, en la máquina virtual abrir CMD y ejecutar: ipconfig
+> Y usar la Dirección IPv4 que aparezca ahí para acceder a PRTG.
+
 ## Aclaración del equipo sobre los estados
 El equipo comunica que determinados sensores se mantienen desactivados o pausados deliberadamente para la demostración en clase y para adaptar la solución a la infraestructura de la organización que la implemente:
 
