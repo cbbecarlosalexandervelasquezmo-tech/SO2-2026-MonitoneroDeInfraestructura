@@ -10,6 +10,8 @@
 - Configuración del servidor web Nginx dentro del contenedor Docker `mi-servidor-web`, publicado en el puerto `8080`.
 - Preparación del contenedor de respaldo `servidor-respaldo`, publicado en el puerto `8081`.
 - Comprobación de la disponibilidad de la página y preparación de las pruebas controladas de caída y recuperación del servicio web.
+- Elaboración de las diapositivas para la presentación final del proyecto.
+- Elaboración del informe del proyecto/SOP.
 
 ## Aclaración sobre los sensores
 
@@ -19,6 +21,11 @@ Los sensores **HTTP v2** y **Certificado SSL** de PRTG se mantienen desactivados
 
 - [Página web funcionando en el puerto 8080](../../evidencias/evidencia-pagina-web.png)
 - [Contenedores Nginx activos en los puertos 8080 y 8081](../../evidencias/evidencia-nginx-activo.png)
+
+## Material elaborado
+
+- [Presentación final del proyecto](../../Presentacion/Presentacion_PRTG_UNIFRANZ.pdf)
+- [Informe del proyecto/SOP](../../Documentacion/SOP%20(2).pdf)
 
 ---
 
