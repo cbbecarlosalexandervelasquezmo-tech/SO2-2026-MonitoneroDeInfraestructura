@@ -47,8 +47,8 @@ Las siguientes evidencias están almacenadas en el repositorio:
 
 Diagramas ya incorporados al repositorio:
 
-- [Diagrama de arquitectura](../../diagramas/arquitectura.png.jpeg)
-- [Diagrama de topología de red](../../diagramas/topologia-red.png.jpeg)
+- [Diagrama de arquitectura](../../diagramas/arquitectura.png)
+- [Diagrama de topología de red](../../diagramas/topologia-red.png)
 
 ## 6. Documentación relacionada
 

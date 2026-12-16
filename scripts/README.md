@@ -1,5 +1,7 @@
 # Scripts y automatizaciones
 
-Esta carpeta queda reservada para scripts realmente utilizados por el proyecto (por ejemplo, procedimientos auxiliares de configuración o validación), junto con instrucciones de uso y requisitos.
+Por el momento, el proyecto no contiene scripts propios.
 
-Actualmente no consta en la información disponible un script propio confirmado para publicar aquí. No agregar ejemplos ficticios como si fueran parte de la implementación. Antes de incorporar un archivo, revisar que no contenga contraseñas, tokens, direcciones privadas innecesarias u otros secretos.
+La instalación, configuración y administración de PRTG se realizan principalmente mediante su interfaz gráfica. Por esa razón, no se han creado scripts auxiliares ni automatizaciones propias para este repositorio. No se incluyen ejemplos ficticios como si fueran parte de la implementación.
+
+Si posteriormente el equipo desarrolla scripts que realmente utilice y valide, se incorporarán aquí junto con sus requisitos e instrucciones de uso. Antes de publicarlos, revisar que no contengan contraseñas, tokens, credenciales ni otros secretos.

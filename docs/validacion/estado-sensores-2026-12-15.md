@@ -14,7 +14,7 @@ Captura de PRTG compartida por el equipo el 15 de diciembre de 2026. Este regist
 El equipo comunica que determinados sensores se mantienen desactivados o pausados deliberadamente para la demostración en clase y para adaptar la solución a la infraestructura de la organización que la implemente:
 
 - **SERVIDOR-WEB:** HTTP v2 y Certificado SSL aparecen rojos porque el compañero los mantiene desactivados por el momento. La intención es activarlos durante la demostración en vivo. Por tanto, no se deben presentar automáticamente como errores de configuración. La activación y comprobación en clase siguen pendientes hasta que se realicen y documenten.
-- **BASE DE DATOS:** los sensores representan alternativas para distintos motores. Se mantendrán sin activar hasta que la organización confirme qué motor utiliza y facilite los datos de conexión autorizados. La captura muestra Microsoft SQL, PostgreSQL y Oracle SQL pausados, mientras que MySQL aparece rojo. Aunque el objetivo operativo comunicado es mantener las alternativas inactivas, el estado visual de MySQL en esta captura es rojo, no pausado. No cambiar esta observación ni afirmar que todos aparecen pausados.
+- **BASE DE DATOS:** los sensores de los distintos motores se mantienen fuera de operación intencionalmente para la demostración, porque todavía falta confirmar qué motor se utilizará y disponer de las credenciales necesarias para realizar una conexión autorizada. En la captura, MySQL aparece rojo, mientras que Microsoft SQL, PostgreSQL y Oracle SQL aparecen pausados. Esta diferencia visual se conserva en el registro, pero la intención comunicada por el responsable es no activar los sensores de base de datos hasta seleccionar el motor y contar con credenciales. Estos estados corresponden a la preparación de la demo y a dependencias pendientes; no deben presentarse como fallos de la plataforma ni como evidencia de una conexión exitosa.
 - **CORREO ELECTRÓNICO:** Ida y vuelta IMAP se mantiene pausado porque el equipo aún no decidió si lo utilizará; se considera más complejo. SMTP e IMAP aparecen verdes y el equipo informa que están funcionando. Los valores visibles son lecturas puntuales; conviene conservar evidencia de una prueba funcional.
 - **Otros sensores:** conservar el estado visible en la tabla. No atribuirles una causa intencional si el equipo no la ha indicado.
 
@@ -25,7 +25,7 @@ El equipo comunica que determinados sensores se mantienen desactivados o pausado
 | SERVIDOR-WEB | Datos HTTP | Pausado | «No hay canal» | Pausado; revisar si se conservará y su configuración |
 | SERVIDOR-WEB | Certificado SSL | Rojo | Detalle no visible | Desactivado intencionalmente para activación en demo, según el equipo |
 | BASE DE DATOS | Microsoft SQL | Pausado | — | Alternativa pendiente de motor/credenciales |
-| BASE DE DATOS | MySQL | Rojo | Detalle no visible | Alternativa no seleccionada; estado visual rojo en captura, investigar/confirmar pausa intencional |
+| BASE DE DATOS | MySQL | Rojo | Detalle no visible | Sensor de BD mantenido fuera de operación intencionalmente para demo; falta seleccionar motor y disponer de credenciales. El estado visual observado sigue siendo rojo |
 | BASE DE DATOS | PostgreSQL | Pausado | — | Alternativa pendiente de motor/credenciales |
 | BASE DE DATOS | Oracle SQL | Pausado | — | Alternativa pendiente de motor/credenciales |
 | PROXMOX | Salud del clúster | Pausado | — | Pausado; integración por validar |
@@ -37,16 +37,15 @@ El equipo comunica que determinados sensores se mantienen desactivados o pausado
 | RECURSOS Y RENDIMIENTO DE WINDOWS | WMI Memory v2 | Verde | 61 % | Lectura puntual de memoria |
 
 ## Cómo presentar estos estados
-- **Desactivado intencionalmente para demostración:** usar para HTTP v2 y Certificado SSL, de acuerdo con la explicación del equipo. La activación y demostración todavía deben registrarse cuando se realicen.
-- **Pausado a la espera de seleccionar el motor y recibir credenciales de la organización:** usar para Microsoft SQL, PostgreSQL y Oracle SQL.
-- **MySQL:** no ocultar que aparece rojo en la captura. Registrar la intención del equipo de no dejar activa una conexión hasta definir el motor y confirmar si se pausará o se mantendrá desactivado.
+- **SERVIDOR-WEB:** HTTP v2 y Certificado SSL aparecen rojos y se mantienen sin activar intencionalmente para utilizarlos durante la demostración. La activación y sus resultados deben registrarse cuando se realicen.
+- **BASE DE DATOS:** los cuatro sensores de motores se mantienen fuera de operación intencionalmente para la demostración, porque todavía falta elegir el motor que corresponde y disponer de credenciales para una conexión autorizada. En la captura, MySQL aparece rojo y Microsoft SQL, PostgreSQL y Oracle SQL aparecen pausados. Debe conservarse esa diferencia visual al describir la captura. La falta de credenciales y la selección pendiente del motor explican por qué no se habilitan; estos estados no son fallos de la plataforma ni demuestran que la base de datos esté conectada.
 - **Pausado en evaluación:** Ida y vuelta IMAP.
 - **Verde en la captura:** SMTP, IMAP, Ping v2, WMI CPU Load y WMI Memory v2. Son estados puntuales; no equivalen a una prueba de alertas.
 
 ## Conclusiones
 1. La captura muestra cinco sensores verdes, tres rojos y seis pausados (14 sensores en total).
 2. El equipo explica que HTTP v2 y Certificado SSL se desactivaron deliberadamente para activarlos durante la demostración.
-3. Los motores SQL son alternativas de integración dependientes del motor que utilice la organización. En la captura, MySQL aparece rojo y las otras tres opciones pausadas.
+3. Los sensores de BASE DE DATOS se mantienen fuera de operación intencionalmente para la demostración, debido a que aún falta elegir el motor y disponer de credenciales. En la captura, MySQL aparece rojo y las otras tres alternativas pausadas; estos estados no son fallos de la plataforma ni validan una conexión.
 4. SMTP e IMAP aparecen verdes; Ida y vuelta IMAP está pausado.
 5. Ping v2 y los sensores WMI aparecen verdes, pero no se muestra una prueba de fallo ni de notificación.
 6. La captura no permite certificar por sí sola el funcionamiento completo de los seis apartados.
