@@ -98,6 +98,13 @@ Los valores son lecturas puntuales, no promedios. El equipo aclaró que HTTP v2 
 
 Se registraron varias IP para la VM en etapas distintas: `192.168.0.191`, `192.168.40.6` y `192.168.88.162`. Ninguna debe considerarse vigente sin comprobarla.
 
+
+> Nota sobre la IP:
+> La IP 192.168.0.191 corresponde al entorno de pruebas en casa (red Tigo).
+> En otro entorno, como la universidad, la IP va a cambiar porque es una IP privada asignada por DHCP.
+> Para verificar la IP actual en otro entorno, en la máquina virtual abrir CMD y ejecutar: ipconfig
+> Y usar la Dirección IPv4 que aparezca ahí para acceder a PRTG.
+
 ## 7. Notificaciones Telegram
 
 La integración mediante **Execute HTTP Action** y un bot agregado a un grupo de Telegram fue reportada como configurada y funcional durante el desarrollo. Se describió una plantilla que identifica PRTG y el sensor/apartado afectado.
