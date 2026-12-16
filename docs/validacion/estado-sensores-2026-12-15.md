@@ -1,7 +1,9 @@
 # Registro de estado de sensores — 15 y 16/12/2026
 
 ## Fuente y alcance
-Captura de PRTG compartida por el equipo el 15 de diciembre de 2026 y tres evidencias adicionales incorporadas el 16 de diciembre de 2026. Este registro transcribe lo visible y añade la explicación operativa comunicada por el equipo. No sustituye una exportación ni una prueba controlada.\n\nLas evidencias del 16/12/2026 se describen por separado de la captura del 15/12/2026 para no mezclar lecturas de momentos distintos.
+Captura de PRTG compartida por el equipo el 15 de diciembre de 2026 y tres evidencias adicionales incorporadas el 16 de diciembre de 2026. Este registro transcribe lo visible y añade la explicación operativa comunicada por el equipo. No sustituye una exportación ni una prueba controlada.
+
+Las evidencias del 16/12/2026 se describen por separado de la captura del 15/12/2026 para no mezclar lecturas de momentos distintos.
 
 
 > Nota sobre la IP:
@@ -67,5 +69,10 @@ WMI CPU Load y WMI Memory v2 supervisan uso de CPU y memoria. No son sensores de
 ## Limitaciones
 Los valores son lecturas puntuales, no promedios ni resultados de pruebas de estrés. La captura no muestra destinos, parámetros, umbrales ni mensajes completos. No se debe afirmar que una alerta se recibió sin evidencia de recepción.
 
-## Evidencia
-La captura original fue compartida en la conversación. Debe incorporarse al directorio `evidencias/` cuando el equipo decida versionarla en el repositorio.
+## Evidencias incorporadas el 16/12/2026
+
+- [Evidencia de acceso a PRTG](../../evidencias/evidencia-acceso-prtg.png): muestra la pantalla de login de PRTG; **no muestra el panel autenticado ni acredita que se haya iniciado sesión**.
+- [Evidencia de CPU y memoria en verde](../../evidencias/evidencia-cpu-memoria-verde.png): los sensores CPU y Memoria corresponden a `127.0.0.1`, es decir, al propio equipo local supervisado.
+- [Evidencia de Ping en verde](../../evidencias/evidencia-ping-verde.png): Ping v2 consulta `8.8.8.8` y registra **43 ms**.
+
+Estas tres capturas complementan el registro del 15/12/2026; no sustituyen ni alteran los valores históricos de la tabla de estado observado.
