@@ -36,7 +36,7 @@ flowchart TB
 
 El diagrama expresa la organización lógica. No implica que cada sensor esté conectado, activo o validado.
 
-Nota: Los diagramas muestran la arquitectura prevista del sistema, no el estado en vivo de los sensores. El estado real se verifica en PRTG y en docs/validacion/estado-sensores-2026-12-15.md. La IP 192.168.0.191 corresponde al entorno de pruebas en casa, en otro entorno puede cambiar y se verifica con ipconfig. El Router Tigo es del entorno de pruebas, no de UNIFRANZ.
+Los diagramas muestran la arquitectura prevista, no el estado en vivo de los sensores. El estado real se verifica en PRTG. La IP 192.168.0.191 es del entorno de pruebas en casa, en otro entorno puede cambiar y se verifica con ipconfig. El Router Tigo es del entorno de pruebas, no de UNIFRANZ.
 
 ## 3. Organización vigente de los sensores
 
@@ -115,12 +115,15 @@ La recepción controlada de alertas de fallo y recuperación no está respaldada
 
 ## 8. Estructura del repositorio
 
-La estructura acordada mantiene los archivos históricos y añade carpetas para diagramas, evidencias, aportes y scripts. Ya contienen 2 diagramas y 3 evidencias. Se conservan los archivos originales y no se crean imágenes o pruebas ficticias.
+La estructura acordada mantiene los archivos históricos y añade carpetas para diagramas, evidencias, aportes y scripts. Ya contienen **2 diagramas y 6 evidencias**. Se conservan los archivos originales y no se crean imágenes o pruebas ficticias.
 
-**Evidencias disponibles:**
-- [Evidencia de acceso a PRTG](evidencias/evidencia-acceso-prtg.png) — muestra la pantalla de login, no el panel autenticado.
-- [Evidencia de CPU y memoria en verde](evidencias/evidencia-cpu-memoria-verde.png)
-- [Evidencia de Ping en verde](evidencias/evidencia-ping-verde.png)
+**Evidencias disponibles (6):**
+- [Acceso a PRTG — login anterior](evidencias/evidencia-acceso-prtg.png).
+- [CPU y memoria en verde](evidencias/evidencia-cpu-memoria-verde.png).
+- [Ping en verde](evidencias/evidencia-ping-verde.png).
+- [Captura general de los seis apartados y sus sensores](evidencias/evidencia-seis-apartados.png).
+- [Login con contraseña ocultada por seguridad](evidencias/evidencia-panel-principal.png).
+- [Pantalla principal de PRTG después del inicio de sesión](evidencias/evidencia-panel-principal2.png) — evidencia de acceso autenticado.
 
 ```text
 README.md
