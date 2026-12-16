@@ -16,6 +16,13 @@ Esta guía explica cómo acceder a PRTG, reconocer los seis apartados, consultar
 
 No compartir usuarios, contraseñas, tokens ni enlaces que contengan información sensible.
 
+
+> Nota sobre la IP:
+> La IP 192.168.0.191 corresponde al entorno de pruebas en casa (red Tigo).
+> En otro entorno, como la universidad, la IP va a cambiar porque es una IP privada asignada por DHCP.
+> Para verificar la IP actual en otro entorno, en la máquina virtual abrir CMD y ejecutar: ipconfig
+> Y usar la Dirección IPv4 que aparezca ahí para acceder a PRTG.
+
 ## 3. Organización del sistema
 1. **SERVIDOR-WEB:** HTTP v2, Datos HTTP, Certificado SSL.
 2. **BASE DE DATOS:** Microsoft SQL, MySQL, PostgreSQL, Oracle SQL.
